@@ -1,1 +1,550 @@
-hello, world
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스탬프투어 · 축제스탬프투어 | 지역 상권 활성화 모바일 솔루션 · 댓츠잇소프트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15172B;--ink-2:#4A4D66;--ink-3:#8A8DA3;
+    --line:#E7E8F0;--bg:#FFFFFF;--bg-soft:#F6F7FB;
+    --pink:#FF8FCB;--pink-soft:#FFD9EE;--blue:#5C78F0;--blue-soft:#D7DEFB;
+    --grad:linear-gradient(100deg,#FF8FCB 0%,#A98AF0 50%,#5C78F0 100%);
+    --grad-soft:linear-gradient(100deg,#FFE3F2 0%,#E8E2FC 55%,#DCE3FC 100%);
+    --mono:'IBM Plex Mono',monospace;--sans:'Pretendard',-apple-system,sans-serif;
+    --shadow:0 24px 60px -28px rgba(28,30,70,.28);--shadow-sm:0 10px 30px -16px rgba(28,30,70,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;pointer-events:none}
+  .ring{position:absolute;border:1.5px solid var(--line);border-radius:50%;z-index:0;pointer-events:none}
+  .eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+
+  /* header */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s ease;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+  .brand .dot{width:22px;height:22px;border-radius:50%;background:var(--grad);position:relative;flex-shrink:0}
+  .brand .dot::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:4px;left:4px}
+  .brand small{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-3);letter-spacing:.05em}
+  .nav-cta{font-size:14.5px;font-weight:700;color:#fff;background:var(--ink);padding:11px 20px;border-radius:100px;text-decoration:none;transition:.2s;white-space:nowrap}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+
+  /* hero */
+  .hero{position:relative;padding:170px 0 90px;overflow:hidden}
+  .hero .blob.a{width:520px;height:520px;background:var(--pink-soft);top:-120px;right:-80px}
+  .hero .blob.b{width:460px;height:460px;background:var(--blue-soft);top:120px;right:180px;opacity:.45}
+  .hero .ring.r1{width:340px;height:340px;top:-60px;right:60px}
+  .hero .ring.r2{width:180px;height:180px;bottom:40px;left:-70px}
+  .hero-inner{position:relative;z-index:2;max-width:780px}
+  .hero h1{font-size:clamp(38px,6vw,68px);line-height:1.08;font-weight:800;letter-spacing:-.045em;margin:22px 0 0}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--ink-2);margin-top:26px;max-width:620px;line-height:1.7}
+  .hero-actions{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+  .btn{font-size:15.5px;font-weight:700;padding:15px 28px;border-radius:100px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.22s;border:1.5px solid transparent;cursor:pointer}
+  .btn-primary{color:#fff;background:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-ghost{color:var(--ink);background:#fff;border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .btn .arr{transition:.22s}.btn:hover .arr{transform:translateX(3px)}
+  .hero-strip{position:relative;z-index:2;margin-top:64px;display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+  .hero-strip .cell{flex:1;min-width:150px;padding:22px 24px;border-right:1px solid var(--line)}
+  .hero-strip .cell:last-child{border-right:none}
+  .hero-strip .num{font-family:var(--mono);font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-.02em}
+  .hero-strip .num.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-strip .lbl{font-size:13px;color:var(--ink-3);margin-top:4px}
+  .hero-strip .src{font-size:11px;color:var(--ink-3);padding:11px 24px;width:100%;border-top:1px solid var(--line);background:var(--bg-soft);font-family:var(--mono)}
+
+  section{position:relative}
+  .sec{padding:96px 0}
+  .sec-head{max-width:720px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);line-height:1.18;font-weight:800;letter-spacing:-.04em;margin-top:16px}
+  .sec-head p{color:var(--ink-2);font-size:17px;margin-top:18px;line-height:1.7}
+
+  /* problem */
+  .problem{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .prob-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px}
+  .prob{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;gap:18px;align-items:flex-start;transition:.25s}
+  .prob:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:var(--blue-soft)}
+  .prob .q{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--pink);flex-shrink:0;padding-top:2px}
+  .prob h3{font-size:17.5px;font-weight:700;letter-spacing:-.02em}
+  .prob p{font-size:14.5px;color:var(--ink-2);margin-top:7px;line-height:1.6}
+  .prob-foot{text-align:center;margin-top:46px;font-size:clamp(19px,2.6vw,26px);font-weight:800;letter-spacing:-.03em}
+  .prob-foot .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* solution */
+  .auth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .auth{border:1px solid var(--line);border-radius:18px;padding:30px;background:#fff;transition:.25s;position:relative;overflow:hidden}
+  .auth::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:0;transition:.25s}
+  .auth:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .auth:hover::before{opacity:1}
+  .auth .ic{width:48px;height:48px;border-radius:13px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+  .auth h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .auth .tag{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .auth p{font-size:14.5px;color:var(--ink-2);margin-top:9px;line-height:1.6}
+  .scale{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+  .scale .s{flex:1;min-width:260px;border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:var(--bg-soft);display:flex;gap:14px;align-items:center}
+  .scale .s .lab{font-weight:800;letter-spacing:-.02em;font-size:15.5px}
+  .scale .s .meta{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:3px}
+  .scale .s .e{font-size:26px}
+
+  /* comparison */
+  .cmp{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cmp-table{margin-top:48px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+  .cmp-row{display:grid;grid-template-columns:170px 1fr 1fr;border-bottom:1px solid var(--line)}
+  .cmp-row:last-child{border-bottom:none}
+  .cmp-row.head{background:var(--ink);color:#fff}
+  .cmp-row.head .c{padding:18px 24px;font-weight:700;font-size:15px}
+  .cmp-row.head .paper{color:#FFB4C8}.cmp-row.head .mobile{color:#B9C6FF}
+  .cmp-row .who{padding:24px;background:var(--bg-soft);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;font-size:15.5px;border-right:1px solid var(--line)}
+  .cmp-row .who .e{font-size:22px}
+  .cmp-row .cell{padding:22px 24px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .cmp-row .cell.paper{border-right:1px solid var(--line);background:#FFF8FB}
+  .cmp-row .cell.mobile{background:#F7F9FF}
+  .cmp-row .cell b{color:var(--ink);font-weight:700}
+  .cmp-row .cell .x{color:var(--pink);font-weight:700;margin-right:5px}
+  .cmp-row .cell .o{color:var(--blue);font-weight:700;margin-right:5px}
+  .cmp-quote{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--ink-3);text-align:center}
+
+  /* lifecycle */
+  .lifecycle{background:var(--ink);color:#fff;overflow:hidden}
+  .lifecycle .blob{opacity:.28}
+  .lifecycle .blob.x{width:500px;height:500px;background:#FF8FCB;top:-160px;left:-120px}
+  .lifecycle .blob.y{width:520px;height:520px;background:#5C78F0;bottom:-200px;right:-140px}
+  .lifecycle .eyebrow{color:#FFB4DD}
+  .lifecycle .sec-head h2{color:#fff}.lifecycle .sec-head p{color:#C4C6DA}
+  .lc-track{position:relative;z-index:2;margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .lc-line{position:absolute;top:42px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,#FF8FCB,#A98AF0,#5C78F0);z-index:1;opacity:.5}
+  .lc-col{position:relative;z-index:2;padding:0 18px}
+  .lc-step{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:26px;backdrop-filter:blur(4px)}
+  .lc-step .ph{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#FFB4DD}
+  .lc-step .ic{font-size:30px;line-height:1;margin-top:2px}
+  .lc-col h3{font-size:22px;font-weight:800;letter-spacing:-.03em}
+  .lc-col h3 b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;color:#8E91B8;margin-bottom:6px;text-transform:uppercase}
+  .lc-col ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+  .lc-col li{font-size:14.5px;color:#D5D7EA;line-height:1.55;padding-left:24px;position:relative}
+  .lc-col li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:3px;background:var(--grad)}
+  .lc-col li b{color:#fff;font-weight:700}
+
+  /* themes / 도장깨기 */
+  .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  .theme{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;transition:.25s}
+  .theme:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:var(--blue-soft)}
+  .theme .e{font-size:26px}
+  .theme h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin:12px 0 6px}
+  .theme p{font-size:13.5px;color:var(--ink-3);line-height:1.5}
+  .spotlight{margin-top:26px;background:var(--grad-soft);border-radius:20px;padding:36px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .spotlight .big{font-family:var(--mono);font-size:clamp(40px,7vw,64px);font-weight:600;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .spotlight .txt{flex:1;min-width:280px}
+  .spotlight .tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+  .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.03em;margin:8px 0 10px}
+  .spotlight p{font-size:15px;color:var(--ink-2);line-height:1.65}
+
+  /* proof / cases */
+  .proof{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:50px}
+  .case{background:#fff;border-radius:22px;border:1px solid var(--line);padding:34px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+  .case::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+  .case .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--blue);background:var(--grad-soft);padding:6px 12px;border-radius:100px;text-transform:uppercase}
+  .case h3{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:16px 0 6px}
+  .case .host{font-size:13.5px;color:var(--ink-3);font-family:var(--mono)}
+  .case .meta{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+  .case .meta .m{font-size:14px;color:var(--ink-2);display:flex;gap:10px}
+  .case .meta .m b{color:var(--ink);font-weight:700;min-width:60px}
+  .case .nums{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:22px}
+  .case .nums .n{text-align:left}
+  .case .nums .v{font-family:var(--mono);font-size:clamp(20px,3vw,26px);font-weight:600;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+  .case .nums .k{font-size:11.5px;color:var(--ink-3);margin-top:5px}
+  .case .single{margin-top:22px;border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:center;gap:18px}
+  .case .single .v{font-family:var(--mono);font-size:clamp(42px,7vw,60px);font-weight:600;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .case .single .k{font-size:14px;color:var(--ink-2);font-weight:600;line-height:1.4}
+  .case .quote{margin-top:18px;font-size:13.5px;color:var(--ink-2);line-height:1.6;background:var(--bg-soft);border-radius:12px;padding:16px 18px}
+  .proof-note{margin-top:24px;font-size:12.5px;color:var(--ink-3);font-family:var(--mono);line-height:1.7}
+
+  /* effects */
+  .eff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .eff{padding:34px 28px;border-radius:20px;border:1px solid var(--line);background:#fff;transition:.25s}
+  .eff:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .eff .no{font-family:var(--mono);font-size:14px;color:var(--blue);font-weight:600}
+  .eff h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:14px 0 10px;display:flex;align-items:center;gap:9px}
+  .eff h3 .e{font-size:24px}
+  .eff p{font-size:15px;color:var(--ink-2);line-height:1.65}
+
+  /* ops / trust */
+  .ops{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+  .ops-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+  .ops-card .h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .ops-card .h .pill{font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;background:var(--ink);padding:4px 10px;border-radius:100px;letter-spacing:.04em}
+  .ops-card ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .ops-card li{font-size:14.5px;color:var(--ink-2);line-height:1.55;padding-left:22px;position:relative}
+  .ops-card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800;font-size:13px}
+  .verify{margin-top:20px;background:#fff;border:1px dashed var(--blue-soft);border-radius:14px;padding:20px 24px;display:flex;gap:14px;align-items:flex-start}
+  .verify .sh{font-size:24px}.verify b{font-weight:700}
+  .verify p{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.55}
+
+  /* cta */
+  .cta{position:relative;overflow:hidden}
+  .cta-box{position:relative;z-index:2;background:var(--ink);border-radius:32px;padding:clamp(40px,6vw,72px);color:#fff;overflow:hidden}
+  .cta-box .blob{opacity:.4}
+  .cta-box .blob.p{width:380px;height:380px;background:#FF8FCB;top:-120px;right:-60px}
+  .cta-box .blob.q{width:360px;height:360px;background:#5C78F0;bottom:-160px;left:-40px}
+  .cta-inner{position:relative;z-index:2;max-width:660px}
+  .cta-inner h2{font-size:clamp(28px,4.5vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+  .cta-inner h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cta-inner p{color:#C4C6DA;font-size:17px;margin-top:18px;line-height:1.7}
+  .contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;position:relative;z-index:2}
+  .contact a{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 22px;text-decoration:none;color:#fff;font-weight:600;font-size:15px;transition:.22s}
+  .contact a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+  .contact a .lbl{font-family:var(--mono);font-size:11px;color:#8E91B8;letter-spacing:.08em;display:block}
+  .contact a.main{background:#fff;color:var(--ink)}.contact a.main .lbl{color:var(--ink-3)}
+
+  footer{padding:56px 0 64px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
+  .foot .co{font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .foot .co small{display:block;font-weight:400;color:var(--ink-3);font-size:13px;margin-top:8px;font-family:var(--mono);line-height:1.8}
+  .foot .cr{font-size:12.5px;color:var(--ink-3);font-family:var(--mono);text-align:right;line-height:1.8}
+
+  .rv{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+  @media(max-width:900px){
+    .prob-grid,.auth-grid,.eff-grid,.ops-grid,.theme-grid,.case-grid{grid-template-columns:1fr}
+    .theme-grid{grid-template-columns:1fr 1fr}
+    .lc-track{grid-template-columns:1fr;gap:44px}.lc-line{display:none}
+    .nav-cta{display:none}.hero{padding:130px 0 70px}.sec{padding:72px 0}
+    .cmp-row{grid-template-columns:110px 1fr 1fr}
+    .cmp-row .who{padding:16px;font-size:13.5px;flex-direction:column;text-align:center;gap:6px}
+    .cmp-row .cell{padding:16px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}.theme-grid{grid-template-columns:1fr}
+    .hero-strip .cell{min-width:50%;flex:none;border-right:none;border-bottom:1px solid var(--line)}
+    .case .nums{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span>스탬프투어<small>by&nbsp;THATZIT</small></div>
+    <a href="#contact" class="nav-cta">도입 문의하기</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="blob a"></span><span class="blob b"></span>
+  <span class="ring r1"></span><span class="ring r2"></span>
+  <div class="wrap hero-inner">
+    <span class="eyebrow rv">지역 상권 활성화 모바일 솔루션</span>
+    <h1 class="rv d1">방문을 소비로,<br><span class="g">소비를 성과 데이터로.</span></h1>
+    <p class="lead rv d2">시민의 발걸음을 실제 결제와 검증된 데이터로 연결하는 모바일 스탬프투어. 행사 <b>전 홍보</b>부터 <b>운영 편의</b>, <b>행사 후 성과 분석</b>까지 — 한 번의 도입으로 끝냅니다.</p>
+    <div class="hero-actions rv d3">
+      <a href="#contact" class="btn btn-primary">도입 문의하기 <span class="arr">→</span></a>
+      <a href="#proof" class="btn btn-ghost">검증된 현장 보기</a>
+    </div>
+    <div class="hero-strip rv d4">
+      <div class="cell"><div class="num">9일</div><div class="lbl">단기 운영 기간</div></div>
+      <div class="cell"><div class="num">2,841<span style="font-size:.6em">명</span></div><div class="lbl">참여자 수</div></div>
+      <div class="cell"><div class="num">14,328<span style="font-size:.6em">건</span></div><div class="lbl">영수증 인증</div></div>
+      <div class="cell"><div class="num g">2.65억</div><div class="lbl">총 소비인증 금액</div></div>
+      <div class="src">REFERENCE · 2025 부천상권페스타 (부천시 · 부천상권활성화센터) 운영 실적</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">담당자의 고민</span>
+      <h2 class="rv d1">상권 활성화 행사,<br>이런 고민 익숙하시죠?</h2>
+      <p class="rv d2">예산은 매년 집행되지만, 정작 "이 행사가 지역 소비에 얼마나 기여했는가"를 숫자로 증명하기란 쉽지 않습니다.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob rv"><span class="q">Q1</span><div><h3>성과를 숫자로 보고하기 어렵다</h3><p>참여 인원은 셌지만, 실제 지역 소비로 이어졌는지 정량 데이터가 남지 않습니다.</p></div></div>
+      <div class="prob rv d1"><span class="q">Q2</span><div><h3>상인에게 또 부담을 준다</h3><p>도장을 찍어주고 종이를 챙겨야 하는 행사는 상인 협조를 얻기가 점점 어렵습니다.</p></div></div>
+      <div class="prob rv d2"><span class="q">Q3</span><div><h3>종이·수기 방식은 부정에 취약하다</h3><p>중복 응모와 위조를 사람이 일일이 걸러내는 데는 한계가 있습니다.</p></div></div>
+      <div class="prob rv d3"><span class="q">Q4</span><div><h3>끝나면 데이터가 남지 않는다</h3><p>행사가 종료되면 인사이트도 함께 사라져, 다음 기획은 매번 맨땅에서 시작합니다.</p></div></div>
+    </div>
+    <p class="prob-foot rv">이제 지역상권 활성화도 <span class="g">더 스마트한 방식</span>으로 접근할 때입니다.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">솔루션</span>
+      <h2 class="rv d1">방문 → 소비 → 인증 → 리워드,<br>하나의 앱으로 자연스럽게</h2>
+      <p class="rv d2">현장 상황에 맞춰 3가지 인증 방식을 선택할 수 있습니다. 상인의 개입 없이 참여자가 스스로 인증하고, 시스템이 자동으로 응모·검증합니다.</p>
+    </div>
+    <div class="auth-grid">
+      <div class="auth rv"><div class="ic">📍</div><div class="tag">GPS BASED</div><h3>위치기반 스탬프 인증</h3><p>참여자가 지정된 상권·관광지에 도착하면 위치 기반으로 스탬프가 자동 적립됩니다.</p></div>
+      <div class="auth rv d1"><div class="ic">🔳</div><div class="tag">QR BASED</div><h3>QR 스탬프 인증</h3><p>현장에 부착된 QR을 스캔해 스탬프를 적립. QR 비치만 하면 끝, 추가 업무가 없습니다.</p></div>
+      <div class="auth rv d2"><div class="ic">🧾</div><div class="tag">RECEIPT OCR</div><h3>영수증 OCR 인증</h3><p>결제 영수증만 올리면 OCR이 자동 인식·응모. 상인 개입이 전혀 필요 없습니다.</p></div>
+    </div>
+    <div class="scale rv d2">
+      <div class="s"><span class="e">⚡</span><div><div class="lab">스탬프투어</div><div class="meta">단기·소규모 · 1일 / 콘텐츠 5개 이내 · stamptour.app</div></div></div>
+      <div class="s"><span class="e">🎪</span><div><div class="lab">축제스탬프투어</div><div class="meta">축제·중장기 · 5일 이상 / 콘텐츠 15개 이내</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec cmp">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">왜 모바일인가</span>
+      <h2 class="rv d1">같은 스탬프투어라도,<br>경험은 완전히 다릅니다</h2>
+      <p class="rv d2">종이 방식과 모바일 방식은 참여자·상점·운영자 모두에게 전혀 다른 결과를 만듭니다.</p>
+    </div>
+    <div class="cmp-table rv">
+      <div class="cmp-row head">
+        <div class="c"></div><div class="c paper">📄 종이 스탬프</div><div class="c mobile">📱 모바일 스탬프투어</div>
+      </div>
+      <div class="cmp-row">
+        <div class="who"><span class="e">🙋</span>참여자</div>
+        <div class="cell paper"><span class="x">✕</span>종이 지참 필수 · 휘손·분실 위험. 참여 상점 정보를 직접 검색해야 합니다.</div>
+        <div class="cell mobile"><span class="o">✓</span>스마트폰만 있으면 <b>언제 어디서나</b>. 앱에서 상점 정보·지도·위치를 바로 확인합니다.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="who"><span class="e">🏪</span>상점</div>
+        <div class="cell paper"><span class="x">✕</span>용지 배부·도장 날인 등 <b>직접 개입 필요</b>. "여러 개 찍어달라"는 요청에 곤란해집니다.</div>
+        <div class="cell mobile"><span class="o">✓</span><b>QR 비치만 하면 끝.</b> 추가 업무 없이 평소처럼 장사만 하면 됩니다.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="who"><span class="e">🗂️</span>운영자<br>(담당 공무원)</div>
+        <div class="cell paper"><span class="x">✕</span>당첨자 데이터를 수기로 작성·관리. 도장 중복 등 부정 확인이 어렵습니다.</div>
+        <div class="cell mobile"><span class="o">✓</span>관리자 페이지에서 <b>데이터 확인·엑셀 다운로드</b>. 중복 스탬프·부정 사용자를 자동으로 걸러냅니다.</div>
+      </div>
+    </div>
+    <p class="cmp-quote rv">참여자도, 상점도, 운영자도 — 모두가 더 편하고 효율적인 방식</p>
+  </div>
+</section>
+
+<!-- LIFECYCLE -->
+<section class="sec lifecycle">
+  <span class="blob x"></span><span class="blob y"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">왜 댓츠잇소프트인가</span>
+      <h2 class="rv d1">행사 전·중·후,<br>전 과정을 하나로 책임집니다</h2>
+      <p class="rv d2">스탬프투어의 진짜 가치는 '행사 당일'에 있지 않습니다. 행사 전 홍보부터 행사 후 성과 분석까지, 사업의 전체 흐름을 설계합니다.</p>
+    </div>
+    <div class="lc-track">
+      <div class="lc-line"></div>
+      <div class="lc-col rv">
+        <div class="lc-step"><span class="ph">BEFORE</span><span class="ic">📣</span></div>
+        <h3><b>STEP 01 · 행사 전</b>홍보와 사전 참여</h3>
+        <ul>
+          <li><b>코스 사전 노출</b> — 앱 안에서 지역 명소·전통시장·상권을 미리 보여주며 기대감을 만듭니다.</li>
+          <li><b>대기 수요 확보</b> — 사전 다운로드·관심 유입으로 행사 시작 전부터 참여자를 모읍니다.</li>
+          <li><b>동선 설계</b> — 관광·문화·상권을 잇는 코스로 체류와 소비를 자연스럽게 유도합니다.</li>
+        </ul>
+      </div>
+      <div class="lc-col rv d1">
+        <div class="lc-step"><span class="ph">DURING</span><span class="ic">⚡</span></div>
+        <h3><b>STEP 02 · 행사 중</b>편의성과 운영 효율</h3>
+        <ul>
+          <li><b>상인 부담 0</b> — QR 비치 또는 영수증 업로드만으로 자동 인증·응모. 상인은 평소처럼 장사만 하면 됩니다.</li>
+          <li><b>비대면 자동 처리</b> — GPS·QR·OCR로 현장 인력과 종이 운영비를 최소화합니다.</li>
+          <li><b>부정 차단</b> — 중복·위조를 시스템이 자동 검수해 추첨에서 제외합니다.</li>
+        </ul>
+      </div>
+      <div class="lc-col rv d2">
+        <div class="lc-step"><span class="ph">AFTER</span><span class="ic">📊</span></div>
+        <h3><b>STEP 03 · 행사 후</b>데이터와 성과 증명</h3>
+        <ul>
+          <li><b>정량 리포트</b> — 참여자·인증 건수·소비 금액을 즉시 보고용 숫자로 확보합니다.</li>
+          <li><b>소비 패턴 분석</b> — 어느 상권·시간대·코스에서 소비가 발생했는지 한눈에 파악합니다.</li>
+          <li><b>차기 개선안</b> — 예산·코스·리워드 설계의 근거 데이터로, 다음 행사를 더 정교하게 기획합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES / 도장깨기 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">활용 범위</span>
+      <h2 class="rv d1">상권 소비인증을 넘어,<br>무엇이든 '도장깨기'로</h2>
+      <p class="rv d2">골목 맛집부터 빵집 순례, 카페거리, 공방 투어, 문화공간까지 — 우리 지역의 콘텐츠를 한 코스로 묶어 누구나 즐기는 체험형 이벤트로 만듭니다.</p>
+    </div>
+    <div class="theme-grid">
+      <div class="theme rv"><div class="e">🍜</div><h3>골목 맛집 도장깨기</h3><p>전통시장 · 구도심 식당가</p></div>
+      <div class="theme rv d1"><div class="e">🥐</div><h3>빵집 순례 · 카페거리 챌린지</h3><p>동네빵집 · 카페거리 · 카페촌</p></div>
+      <div class="theme rv d2"><div class="e">🎨</div><h3>핸드메이드 공방 투어</h3><p>예술촌 · 공방 거리</p></div>
+      <div class="theme rv"><div class="e">📚</div><h3>문화공간 탐방 투어</h3><p>책방 · 미디어공간 · 문화시설</p></div>
+      <div class="theme rv d1"><div class="e">🏨</div><h3>로컬 숙박 투어</h3><p>모텔 · 호텔 · 리조트 · 펜션</p></div>
+      <div class="theme rv d2"><div class="e">🧭</div><h3>도보관광 + 상권 연계형</h3><p>지역명소 + 인근 맛집·상점·기념품점</p></div>
+    </div>
+    <div class="spotlight rv">
+      <div class="big">77<span style="font-size:.45em">곳</span></div>
+      <div class="txt">
+        <div class="tag">REAL CASE · 천안시</div>
+        <h3>빵집 77곳을 도는 '빵지순례'</h3>
+        <p>천안시는 「2025 빵지순례 빵빵데이」에서 축제스탬프투어 앱으로 참여 빵집 77곳을 도는 모바일 스탬프투어를 운영했습니다. 빵 하나로 도시를 여행하는 도장깨기 — 상권 소비인증과 똑같은 구조로, 테마만 바꾸면 어떤 콘텐츠든 가능합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF / CASES -->
+<section class="sec proof" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">검증된 현장</span>
+      <h2 class="rv d1">추정이 아닌, 실제 운영 사례로</h2>
+      <p class="rv d2">소비인증형(부천)부터 테마 순례형(천안)까지, 댓츠잇소프트의 스탬프투어는 전국의 현장에서 검증되고 있습니다.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case rv">
+        <span class="badge">스탬프투어 · GPS / 영수증</span>
+        <h3>2025 부천상권페스타</h3>
+        <div class="host">부천시 · 부천상권활성화센터</div>
+        <div class="meta">
+          <div class="m"><b>기간</b>2025.10.31 ~ 11.08 (9일)</div>
+          <div class="m"><b>범위</b>전통시장 17곳 + 골목상권 17곳</div>
+          <div class="m"><b>방식</b>영수증 이벤트 · 스탬프 투어 · 경품행사</div>
+        </div>
+        <div class="nums">
+          <div class="n"><div class="v" data-count="2841" data-suffix="명">0</div><div class="k">참여자 수</div></div>
+          <div class="n"><div class="v" data-count="14328" data-suffix="건">0</div><div class="k">영수증 인증</div></div>
+          <div class="n"><div class="v" data-count="265377210" data-suffix="원">0</div><div class="k">총 소비인증</div></div>
+        </div>
+      </div>
+      <div class="case rv d1">
+        <span class="badge">축제스탬프투어 · QR</span>
+        <h3>2025 천안 빵지순례 빵빵데이</h3>
+        <div class="host">천안시 · 대한제과협회 천안시지부</div>
+        <div class="meta">
+          <div class="m"><b>기간</b>2025.06.04 ~ 06.15</div>
+          <div class="m"><b>연계</b>K-컬처박람회 · 충남도민체전</div>
+          <div class="m"><b>방식</b>QR 모바일 스탬프 · 2개 이상 시 추첨 경품</div>
+        </div>
+        <div class="single">
+          <div class="v" data-count="77" data-suffix="곳">0</div>
+          <div class="k">참여 빵집을 도는<br>디지털 순례 코스</div>
+        </div>
+        <div class="quote">천안시는 디지털 방식이라 누구나 간편하게 참여할 수 있어 관광객과 시민 모두에게 인기 있는 프로그램이 될 것으로 기대했습니다. 소상공인과의 상생과 관광 콘텐츠 강화를 동시에 노린 사례입니다.</div>
+      </div>
+    </div>
+    <p class="proof-note rv">SOURCE · 부천신문 「2025 부천상권페스타」(2025.10.29) / 푸드투데이 「천안시 빵지순례 모바일 스탬프투어」(2025.05.21) · 부천 성과 수치는 댓츠잇소프트 운영 실적</p>
+  </div>
+</section>
+
+<!-- EFFECTS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">기대효과</span>
+      <h2 class="rv d1">한 번의 도입으로<br>세 방향의 성과를</h2>
+    </div>
+    <div class="eff-grid">
+      <div class="eff rv"><div class="no">01</div><h3><span class="e">🏪</span>지역경제</h3><p>시민의 소비 참여를 통해 소상공인 매출이 직접 증가합니다. 행사가 곧 매출로 이어집니다.</p></div>
+      <div class="eff rv d1"><div class="no">02</div><h3><span class="e">🧭</span>관광 활성화</h3><p>관광·문화·상권을 연결해 단발성 방문이 아닌 체류형 소비로 확장됩니다.</p></div>
+      <div class="eff rv d2"><div class="no">03</div><h3><span class="e">🗂️</span>행정 효율</h3><p>비대면 인증으로 운영비를 절감하고, 축적된 데이터로 데이터 기반 행정을 실현합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPS / TRUST -->
+<section class="sec ops">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">운영 방식 · 신뢰성</span>
+      <h2 class="rv d1">공정하게 설계하고,<br>철저하게 검증합니다</h2>
+      <p class="rv d2">두 가지 이벤트 방식을 운영 목적에 맞춰 선택할 수 있으며, 모든 응모는 부정방지 시스템을 통과합니다.</p>
+    </div>
+    <div class="ops-grid">
+      <div class="ops-card rv">
+        <div class="h"><span class="pill">TYPE A</span>응모 이벤트</div>
+        <ul>
+          <li>행사 기간 중 결제한 영수증을 업로드하면 자동 응모</li>
+          <li>1인당 최대 5개 영수증 업로드 (동일 영수증 불가)</li>
+          <li>영수증 개당 최소 금액 5,000원 이상</li>
+          <li>합산 소비 금액이 클수록 당첨 확률 상승 → 소비 촉진</li>
+        </ul>
+      </div>
+      <div class="ops-card rv d1">
+        <div class="h"><span class="pill">TYPE B</span>행운의 N번째 이벤트</div>
+        <ul>
+          <li>공지된 순번(예: 100·200·300번째)에 업로드 시 1차 선정</li>
+          <li>1차 선정자 중 부정 참여자를 제외하고 최종 추첨</li>
+          <li>참여 자체에 재미를 더해 자발적 확산 유도</li>
+        </ul>
+      </div>
+    </div>
+    <div class="verify rv d2">
+      <span class="sh">🛡️</span>
+      <div><b>부정방지 검증 시스템</b><p>중복 제출·위조 영수증을 자동 탐지하여, 유효하지 않은 업로드는 부정 사용자로 간주해 추첨에서 제외합니다. 사람이 아닌 시스템이 공정성을 보장합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <span class="blob p"></span><span class="blob q"></span>
+      <div class="cta-inner">
+        <h2>다음 행사는,<br><span class="g">성과가 남는 행사로.</span></h2>
+        <p>우리 지역 상권·축제 규모에 맞는 운영안을 무료로 상담해 드립니다. 부천·천안 사례처럼, 추정이 아닌 데이터로 성과를 증명하세요.</p>
+      </div>
+      <div class="contact">
+        <a class="main" href="tel:1551-0901"><span>📞</span><span><span class="lbl">전화 상담</span>1551-0901</span></a>
+        <a href="mailto:thatzit1012@gmail.com"><span>✉️</span><span><span class="lbl">이메일 문의</span>thatzit1012@gmail.com</span></a>
+        <a href="https://stamptour.app" target="_blank" rel="noopener"><span>📱</span><span><span class="lbl">스탬프투어</span>stamptour.app</span></a>
+        <a href="https://festivalstamp.com" target="_blank" rel="noopener"><span>🎪</span><span><span class="lbl">축제스탬프투어</span>festivalstamp.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="co">댓츠잇소프트 주식회사<small>대표번호 1551-0901 · thatzit1012@gmail.com</small></div>
+    <div class="cr">축제스탬프투어 · festivalstamp.com<br>스탬프투어 · stamptour.app<br>© 2025 THATZIT. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20));
+
+  const ro=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+  function fmt(n){return n.toLocaleString('ko-KR')}
+  function animate(el){
+    const target=+el.dataset.count, suf=el.dataset.suffix||'', dur=1600, t0=performance.now();
+    function tick(t){
+      const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3), val=Math.floor(target*e);
+      el.textContent=(target>=10000?fmt(val):val)+suf;
+      if(p<1) requestAnimationFrame(tick); else el.textContent=fmt(target)+suf;
+    }
+    requestAnimationFrame(tick);
+  }
+  const co=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){animate(e.target);co.unobserve(e.target)}});
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
